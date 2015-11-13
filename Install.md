@@ -1,3 +1,0 @@
-```
-$ npm install parse5
-```
