@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-<i>WHATWG HTML5 specification-compliant, fast and ready for production HTML parsing/serialization toolset for Node.</i>
+<i>WHATWG HTML5 specification-compliant, fast and ready for production HTML parsing/serialization toolset for Node.js</i>
 </p>
 
 # Table of contents
@@ -537,7 +537,7 @@ Creates a comment node.
 Appends a child node to the given parent node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L114)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -562,7 +562,7 @@ Inserts a child node to the given parent node before the given reference node.
 Sets the <template> element content element.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L149)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -574,7 +574,7 @@ Sets the <template> element content element.
 Returns the <template> element content element.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L183)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L166)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -587,7 +587,7 @@ properties of this node will be updated with the provided values. Otherwise, cre
 with the given properties and inserts it into the `document`.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L185)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -601,7 +601,7 @@ with the given properties and inserts it into the `document`.
 Sets the document's quirks mode flag.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L167)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L221)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -612,7 +612,7 @@ Sets the document's quirks mode flag.
 Determines if the document's quirks mode flag is set.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L183)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L237)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -623,7 +623,7 @@ Determines if the document's quirks mode flag is set.
 Removes a node from its parent.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L197)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L251)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -635,7 +635,7 @@ Inserts text into a node. If the last child of the node is a text node, the prov
 text node content. Otherwise, inserts a new text node with the given text.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L220)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L273)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -649,7 +649,7 @@ the provided text will be appended to the text node content. Otherwise, inserts 
 the given text before the reference node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L249)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L301)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -662,7 +662,7 @@ the given text before the reference node.
 Copies attributes to the given node. Only attributes that are not yet present in the node are copied.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L270)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L321)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -675,7 +675,7 @@ Returns the first child of the given node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode</code> - firstChild  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L297)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L348)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -687,7 +687,7 @@ Returns the given node's children in an array.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>Array</code> - children  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L313)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L364)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -699,7 +699,7 @@ Returns the given node's parent.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode</code> - parent  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L329)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L380)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -712,7 +712,7 @@ Foreign attributes may contain `namespace` and `prefix` fields as well.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>Array</code> - attributes  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L346)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L397)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -724,7 +724,7 @@ Returns the given element's tag name.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - tagName  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L364)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L415)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -736,7 +736,7 @@ Returns the given element's namespace.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - namespaceURI  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L380)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L431)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -748,7 +748,7 @@ Returns the given text node's content.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - text  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L396)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L447)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -760,7 +760,7 @@ Returns the given comment node's content.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - commentText  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L412)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L463)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -772,7 +772,7 @@ Returns the given document type node's name.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - name  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L428)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L479)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -784,7 +784,7 @@ Returns the given document type node's public identifier.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - publicId  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L444)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L495)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -796,7 +796,7 @@ Returns the given document type node's system identifier.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - systemId  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L460)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L511)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -807,7 +807,7 @@ Returns the given document type node's system identifier.
 Determines if the given node is a text node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L477)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L526)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -818,7 +818,7 @@ Determines if the given node is a text node.
 Determines if the given node is a comment node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L493)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L544)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -829,7 +829,7 @@ Determines if the given node is a comment node.
 Determines if the given node is a document type node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L509)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L560)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -840,7 +840,7 @@ Determines if the given node is a document type node.
 Determines if the given node is an element.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L525)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L576)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -902,19 +902,19 @@ Just try it in the latest version of your browser before submitting an issue.
 
 # Version history
 ## 2.0.0
- * Add: [ParserStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+ParserStream) with the scripting support.
- * Add: [SerializerStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SerializerStream)
- * Add: Line/column location info.
+ * Add: [ParserStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+ParserStream) with the scripting support. (GH [#26](https://github.com/inikulin/parse5/issues/26)).
+ * Add: [SerializerStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SerializerStream). (GH [#26](https://github.com/inikulin/parse5/issues/26)).
+ * Add: Line/column location info. (GH [#67](https://github.com/inikulin/parse5/issues/67)).
  * Update (**breaking**): `SimpleApiParser` was renamed to [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser).
  * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) is the [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
-   now.
+   now. (GH [#26](https://github.com/inikulin/parse5/issues/26)).
  * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) handler subscription is done via events now.
- * Add: [SAXParser.stop()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser+stop)
+ * Add: [SAXParser.stop()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser+stop). (GH [#47](https://github.com/inikulin/parse5/issues/47)).
  * Add (**breaking**): [parse5.parse()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parse) and [parse5.parseFragment()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parseFragment)
    methods as replacement for the `Parser` class.
  * Add (**breaking**): [parse5.serialize()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+serialized) method as replacement for the `Serializer` class.
  * Update: parsing algorithm was updated with the latest [HTML spec](https://html.spec.whatwg.org/) changes.
- * Remove (**breaking**): `decodeHtmlEntities` and `encodeHtmlEntities` options. [Discussion](https://github.com/inikulin/parse5/issues/75).
+ * Remove (**breaking**): `decodeHtmlEntities` and `encodeHtmlEntities` options. (GH [#75](https://github.com/inikulin/parse5/issues/75)).
  * Add (**breaking**): [TreeAdapter.setTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.setTemplateContent) and [TreeAdapter.getTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.getTemplateContent) methods. (GH [#78](https://github.com/inikulin/parse5/issues/78)).
 
 
