@@ -7,10 +7,8 @@
 </p>
 
 <p align="center">
-<i>WHATWG HTML5 specification-compliant, fast and ready for production HTML parsing/serialization toolset for Node and io.js.</i>
+<i>WHATWG HTML5 specification-compliant, fast and ready for production HTML parsing/serialization toolset for Node.</i>
 </p>
-I needed fast and ready for production HTML parser, which will parse HTML as a modern browser's parser.
-Existing solutions were either too slow or their output was too inaccurate. So, this is how parse5 was born.
 
 # Table of contents
 
@@ -37,7 +35,7 @@ var documentHtml = parse5.serialize(document);
 var fragment     = parse5.parseFragment('<td>Yo!</td>');
 var fragmentHtml = parse5.serialize(fragment);
 ```
-For more advanced examples see [API reference](#api-reference) and [FAQ](#faq).
+For more advanced examples, see [API reference](#api-reference) and [FAQ](#faq).
 
 # API Reference
 ## Objects
@@ -47,11 +45,11 @@ For more advanced examples see [API reference](#api-reference) and [FAQ](#faq).
 </dl>
 ## Typedefs
 <dl>
-<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
-<dd></dd>
 <dt><a href="#ElementLocationInfo">ElementLocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#LocationInfo">LocationInfo</a> : <code>Object</code></dt>
+<dd></dd>
+<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#SAXParserOptions">SAXParserOptions</a> : <code>Object</code></dt>
 <dd></dd>
@@ -96,8 +94,8 @@ For more advanced examples see [API reference](#api-reference) and [FAQ](#faq).
 
 <a name="new_parse5+ParserStream_new"></a>
 #### new ParserStream(options)
-Streaming HTML parser with the scripting support.
-[Writable stream](https://nodejs.org/api/stream.html#stream_class_stream_writable).
+Streaming HTML parser with scripting support.
+A [writable stream](https://nodejs.org/api/stream.html#stream_class_stream_writable).
 
 
 | Param | Type | Description |
@@ -109,7 +107,7 @@ Streaming HTML parser with the scripting support.
 var parse5 = require('parse5');
 var http = require('http');
 
-// Fetch google.com content and obtain it's <body> node
+// Fetch the google.com content and obtain it's <body> node
 http.get('http://google.com', function(res) {
  var parser = new parse5.ParserStream();
 
@@ -122,23 +120,23 @@ http.get('http://google.com', function(res) {
 ```
 <a name="parse5+ParserStream+document"></a>
 #### parserStream.document : <code>ASTNode.&lt;document&gt;</code>
-Resulting document node.
+The resulting document node.
 
 **Kind**: instance property of <code>[ParserStream](#parse5+ParserStream)</code>  
 <a name="parse5+ParserStream+event_script"></a>
 #### "script" (scriptElement, documentWrite(html), resume)
-Raised then parser encounters `<script>` element.
-If event has listeners then parsing will be suspended on event emission.
-So, if `<script>` has `src` attribute you can fetch it, execute and then
+Raised then parser encounters a `<script>` element.
+If this event has listeners, parsing will be suspended once it is emitted.
+So, if `<script>` has the `src` attribute, you can fetch it, execute and then resume parsing just like browsers do.
 resume parser like browsers do.
 
 **Kind**: event emitted by <code>[ParserStream](#parse5+ParserStream)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| scriptElement | <code>ASTNode</code> | Script element that caused the event. |
-| documentWrite(html) | <code>function</code> | Write additional `html` at the current parsing position. Suitable for the DOM `document.write` and `document.writeln` methods implementation. |
-| resume | <code>function</code> | Resumes the parser. |
+| scriptElement | <code>ASTNode</code> | The script element that caused the event. |
+| documentWrite(html) | <code>function</code> | Write additional `html` at the current parsing position.  Suitable for implementing the DOM `document.write` and `document.writeln` methods. |
+| resume | <code>function</code> | Resumes parsing. |
 
 **Example**  
 ```js
@@ -151,10 +149,10 @@ parser.on('script', function(scriptElement, documentWrite, resume) {
   var src = parse5.treeAdapters.default.getAttrList(scriptElement)[0].value;
 
   http.get(src, function(res) {
-     // Fetch script content, execute it with DOM built around `parser.document` and
-     // `document.write` implemented using `documentWrite`
+     // Fetch the script content, execute it with DOM built around `parser.document` and
+     // `document.write` implemented using `documentWrite`.
      ...
-     // Then resume the parser
+     // Then resume parsing.
      resume();
   });
 });
@@ -178,7 +176,7 @@ parser.end('<script src="example.com/script.js"></script>');
 <a name="new_parse5+SAXParser_new"></a>
 #### new SAXParser(options)
 Streaming [SAX](https://en.wikipedia.org/wiki/Simple_API_for_XML)-style HTML parser.
-[Transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
+A [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
 (which means you can pipe *through* it, see example).
 
 
@@ -202,16 +200,15 @@ parser.on('text', function(text) {
 
 http.get('http://google.com', function(res) {
  // SAXParser is the Transform stream, which means you can pipe
- // through it. So you can analyze page content and e.g. save it
+ // through it. So, you can analyze page content and, e.g., save it
  // to the file at the same time:
  res.pipe(parser).pipe(file);
 });
 ```
 <a name="parse5+SAXParser+stop"></a>
 #### saxParser.stop()
-Stops parsing. Useful if you want parser to stop consume
-CPU time once you've obtained desired info from input stream.
-Doesn't prevents piping, so data will flow through parser as usual.
+Stops parsing. Useful if you want the parser to stop consuming CPU time once you've obtained the desired info
+from the input stream. Doesn't prevent piping, so that data will flow through the parser as usual.
 
 **Kind**: instance method of <code>[SAXParser](#parse5+SAXParser)</code>  
 **Example**  
@@ -237,20 +234,20 @@ http.get('http://google.com', function(res) {
 ```
 <a name="parse5+SAXParser+event_startTag"></a>
 #### "startTag" (name, attributes, selfClosing, [location])
-Raised then parser encounters start tag.
+Raised when the parser encounters a start tag.
 
 **Kind**: event emitted by <code>[SAXParser](#parse5+SAXParser)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | name | <code>String</code> | Tag name. |
-| attributes | <code>String</code> | List of attributes in `{ key: String, value: String }` form. |
-| selfClosing | <code>Boolean</code> | Indicates if tag is self-closing. |
+| attributes | <code>String</code> | List of attributes in the `{ key: String, value: String }` form. |
+| selfClosing | <code>Boolean</code> | Indicates if the tag is self-closing. |
 | [location] | <code>[LocationInfo](#LocationInfo)</code> | Start tag source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_endTag"></a>
 #### "endTag" (name, [location])
-Raised then parser encounters end tag.
+Raised then parser encounters an end tag.
 
 **Kind**: event emitted by <code>[SAXParser](#parse5+SAXParser)</code>  
 
@@ -261,7 +258,7 @@ Raised then parser encounters end tag.
 
 <a name="parse5+SAXParser+event_comment"></a>
 #### "comment" (text, [location])
-Raised then parser encounters comment.
+Raised then parser encounters a comment.
 
 **Kind**: event emitted by <code>[SAXParser](#parse5+SAXParser)</code>  
 
@@ -272,7 +269,7 @@ Raised then parser encounters comment.
 
 <a name="parse5+SAXParser+event_doctype"></a>
 #### "doctype" (name, publicId, systemId, [location])
-Raised then parser encounters [document type declaration](https://en.wikipedia.org/wiki/Document_type_declaration).
+Raised then parser encounters a [document type declaration](https://en.wikipedia.org/wiki/Document_type_declaration).
 
 **Kind**: event emitted by <code>[SAXParser](#parse5+SAXParser)</code>  
 
@@ -300,8 +297,8 @@ Raised then parser encounters text content.
 **Extends:** <code>stream.Readable</code>  
 <a name="new_parse5+SerializerStream_new"></a>
 #### new SerializerStream(node, [options])
-Streaming AST node to HTML serializer.
-[Readable stream](https://nodejs.org/api/stream.html#stream_class_stream_readable).
+Streaming AST node to an HTML serializer.
+A [readable stream](https://nodejs.org/api/stream.html#stream_class_stream_readable).
 
 
 | Param | Type | Description |
@@ -316,7 +313,7 @@ var fs = require('fs');
 
 var file = fs.createWriteStream('/home/index.html');
 
-// Serialize parsed document to the HTML and write it to file
+// Serializes the parsed document to HTML and writes it to the file.
 var document = parse5.parse('<body>Who is John Galt?</body>');
 var serializer = new parse5.SerializerStream(document);
 
@@ -324,7 +321,7 @@ serializer.pipe(file);
 ```
 <a name="parse5+treeAdapters"></a>
 ### parse5.treeAdapters
-Provides built-in tree adapters which can be used for parsing and serialization.
+Provides built-in tree adapters that can be used for parsing and serialization.
 
 **Kind**: instance property of <code>[parse5](#parse5)</code>  
 **Properties**
@@ -338,15 +335,15 @@ Provides built-in tree adapters which can be used for parsing and serialization.
 ```js
 var parse5 = require('parse5');
 
-// Use default tree adapter for parsing
+// Uses the default tree adapter for parsing.
 var document = parse5.parse('<div></div>', { treeAdapter: parse5.treeAdapters.default });
 
-// Use htmlparser2 tree adapter with SerializerStream
+// Uses the htmlparser2 tree adapter with the SerializerStream.
 var serializer = new parse5.SerializerStream(node, { treeAdapter: parse5.treeAdapters.htmlparser2 });
 ```
 <a name="parse5+parse"></a>
 ### parse5.parse(html, [options]) ⇒ <code>ASTNode.&lt;Document&gt;</code>
-Parses HTML string.
+Parses an HTML string.
 
 **Kind**: instance method of <code>[parse5](#parse5)</code>  
 **Returns**: <code>ASTNode.&lt;Document&gt;</code> - document  
@@ -364,7 +361,7 @@ var document = parse5.parse('<!DOCTYPE html><html><head></head><body>Hi there!</
 ```
 <a name="parse5+parseFragment"></a>
 ### parse5.parseFragment([fragmentContext], html, [options]) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
-Parses HTML fragment.
+Parses an HTML fragment.
 
 **Kind**: instance method of <code>[parse5](#parse5)</code>  
 **Returns**: <code>ASTNode.&lt;DocumentFragment&gt;</code> - documentFragment  
@@ -381,12 +378,12 @@ var parse5 = require('parse5');
 
 var documentFragment = parse5.parseFragment('<table></table>');
 
-//Parse html fragment in context of the parsed <table> element
+// Parses the html fragment in the context of the parsed <table> element.
 var trFragment = parser.parseFragment(documentFragment.childNodes[0], '<tr><td>Shake it, baby</td></tr>');
 ```
 <a name="parse5+serialize"></a>
 ### parse5.serialize(node, [options]) ⇒ <code>String</code>
-Serializes AST node to HTML string.
+Serializes an AST node to an HTML string.
 
 **Kind**: instance method of <code>[parse5](#parse5)</code>  
 **Returns**: <code>String</code> - html  
@@ -402,22 +399,12 @@ var parse5 = require('parse5');
 
 var document = parse5.parse('<!DOCTYPE html><html><head></head><body>Hi there!</body></html>');
 
-//Serialize document
+// Serializes a document.
 var html = parse5.serialize(document);
 
-//Serialize <body> element content
+// Serializes the <body> element content.
 var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 ```
-<a name="ParserOptions"></a>
-## ParserOptions : <code>Object</code>
-**Kind**: global typedef  
-**Properties**
-
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If element was implicitly created by the parser it's `__location` property will be `null`. |
-| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies resulting tree format. |
-
 <a name="ElementLocationInfo"></a>
 ## ElementLocationInfo : <code>Object</code>
 **Kind**: global typedef  
@@ -441,6 +428,16 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | startOffset | <code>Number</code> | Zero-based first character index |
 | endOffset | <code>Number</code> | Zero-based last character index |
 
+<a name="ParserOptions"></a>
+## ParserOptions : <code>Object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has the `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If the element was implicitly created by the parser it's `__location` property will be `null`. |
+| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies the resulting tree format. |
+
 <a name="SAXParserOptions"></a>
 ## SAXParserOptions : <code>Object</code>
 **Kind**: global typedef  
@@ -448,7 +445,7 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) object as the last argument. |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) object as its last argument. |
 
 <a name="SerializerOptions"></a>
 ## SerializerOptions : <code>Object</code>
@@ -468,6 +465,10 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
   * [.createDocumentFragment()](#TreeAdapter.createDocumentFragment) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
   * [.createElement(tagName, namespaceURI, attrs)](#TreeAdapter.createElement) ⇒ <code>ASTNode.&lt;Element&gt;</code>
   * [.createElement(data)](#TreeAdapter.createElement) ⇒ <code>ASTNode.&lt;CommentNode&gt;</code>
+  * [.appendChild(parentNode, newNode)](#TreeAdapter.appendChild)
+  * [.insertBefore(parentNode, newNode, referenceNode)](#TreeAdapter.insertBefore)
+  * [.setTemplateContent(templateElement, contentTemplate)](#TreeAdapter.setTemplateContent)
+  * [.getTemplateContent(templateElement)](#TreeAdapter.getTemplateContent) ⇒ <code>Boolean</code>
   * [.setDocumentType(document, name, publicId, systemId)](#TreeAdapter.setDocumentType)
   * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode)
   * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode) ⇒ <code>Boolean</code>
@@ -493,25 +494,25 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 
 <a name="TreeAdapter.createDocument"></a>
 ### TreeAdapter.createDocument() ⇒ <code>ASTNode.&lt;Document&gt;</code>
-Creates document node
+Creates a document node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode.&lt;Document&gt;</code> - document  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L19)  
 <a name="TreeAdapter.createDocumentFragment"></a>
 ### TreeAdapter.createDocumentFragment() ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
-Creates document fragment node
+Creates a document fragment node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode.&lt;DocumentFragment&gt;</code> - fragment  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L37)  
 <a name="TreeAdapter.createElement"></a>
 ### TreeAdapter.createElement(tagName, namespaceURI, attrs) ⇒ <code>ASTNode.&lt;Element&gt;</code>
-Creates element node
+Creates an element node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode.&lt;Element&gt;</code> - element  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L61)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -521,25 +522,72 @@ Creates element node
 
 <a name="TreeAdapter.createElement"></a>
 ### TreeAdapter.createElement(data) ⇒ <code>ASTNode.&lt;CommentNode&gt;</code>
-Creates comment node
+Creates a comment node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode.&lt;CommentNode&gt;</code> - comment  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L85)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | data | <code>String</code> | Comment text. |
 
-<a name="TreeAdapter.setDocumentType"></a>
-### TreeAdapter.setDocumentType(document, name, publicId, systemId)
-Sets document type. If `document` already have document type node in it then
-`name`, `publicId` and `systemId` properties of the node will be updated with
-the provided values. Otherwise, creates new document type node with the given
-properties and inserts it into `document`.
+<a name="TreeAdapter.appendChild"></a>
+### TreeAdapter.appendChild(parentNode, newNode)
+Appends a child node to the given parent node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| parentNode | <code>ASTNode</code> | Parent node. |
+| newNode | <code>ASTNode</code> | Child node. |
+
+<a name="TreeAdapter.insertBefore"></a>
+### TreeAdapter.insertBefore(parentNode, newNode, referenceNode)
+Inserts a child node to the given parent node before the given reference node.
+
+**Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| parentNode | <code>ASTNode</code> | Parent node. |
+| newNode | <code>ASTNode</code> | Child node. |
+| referenceNode | <code>ASTNode</code> | Reference node. |
+
+<a name="TreeAdapter.setTemplateContent"></a>
+### TreeAdapter.setTemplateContent(templateElement, contentTemplate)
+Sets the <template> element content element.
+
+**Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| templateElement | <code>ASTNode.&lt;TemplateElement&gt;</code> | <template> element. |
+| contentTemplate | <code>ASTNode.&lt;DocumentFragment&gt;</code> | Content element. |
+
+<a name="TreeAdapter.getTemplateContent"></a>
+### TreeAdapter.getTemplateContent(templateElement) ⇒ <code>Boolean</code>
+Returns the <template> element content element.
+
+**Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L183)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| templateElement | <code>ASTNode.&lt;DocumentFragment&gt;</code> | <template> element. |
+
+<a name="TreeAdapter.setDocumentType"></a>
+### TreeAdapter.setDocumentType(document, name, publicId, systemId)
+Sets the document type. If the `document` already contains a document type node, the `name`, `publicId` and `systemId`
+properties of this node will be updated with the provided values. Otherwise, creates a new document type node
+with the given properties and inserts it into the `document`.
+
+**Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L131)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -550,10 +598,10 @@ properties and inserts it into `document`.
 
 <a name="TreeAdapter.setQuirksMode"></a>
 ### TreeAdapter.setQuirksMode(document)
-Sets document quirks mode flag.
+Sets the document's quirks mode flag.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L167)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -561,10 +609,10 @@ Sets document quirks mode flag.
 
 <a name="TreeAdapter.setQuirksMode"></a>
 ### TreeAdapter.setQuirksMode(document) ⇒ <code>Boolean</code>
-Determines if document quirks mode flag is set.
+Determines if the document's quirks mode flag is set.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L183)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -572,10 +620,10 @@ Determines if document quirks mode flag is set.
 
 <a name="TreeAdapter.detachNode"></a>
 ### TreeAdapter.detachNode(node)
-Removes node from it's parent.
+Removes a node from its parent.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L197)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -583,12 +631,11 @@ Removes node from it's parent.
 
 <a name="TreeAdapter.insertText"></a>
 ### TreeAdapter.insertText(parentNode, text)
-Inserts text into node. If the last child of the node is the text node then
-provided text will be appended to the text node content. Otherwise, inserts
-new text node with the given text.
+Inserts text into a node. If the last child of the node is a text node, the provided text will be appended to the
+text node content. Otherwise, inserts a new text node with the given text.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L220)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -597,13 +644,12 @@ new text node with the given text.
 
 <a name="TreeAdapter.insertTextBefore"></a>
 ### TreeAdapter.insertTextBefore(parentNode, text, referenceNode)
-Inserts text into node before the referenced child node. If node before the
-referenced child node is the text node then provided text will be appended
-to the text node content. Otherwise, inserts new text node with the given text
-before the referenced child node.
+Inserts text into a sibling node that goes before the reference node. If this sibling node is the text node,
+the provided text will be appended to the text node content. Otherwise, inserts a new sibling text node with
+the given text before the reference node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L249)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -613,11 +659,10 @@ before the referenced child node.
 
 <a name="TreeAdapter.adoptAttributes"></a>
 ### TreeAdapter.adoptAttributes(recipientNode, attrs)
-Copies attributes to the given node. Only those nodes
-which are not yet present in the node are copied.
+Copies attributes to the given node. Only attributes that are not yet present in the node are copied.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L270)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -626,11 +671,11 @@ which are not yet present in the node are copied.
 
 <a name="TreeAdapter.getFirstChild"></a>
 ### TreeAdapter.getFirstChild(node) ⇒ <code>ASTNode</code>
-Returns first child of the given node.
+Returns the first child of the given node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode</code> - firstChild  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L297)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -638,11 +683,11 @@ Returns first child of the given node.
 
 <a name="TreeAdapter.getChildNodes"></a>
 ### TreeAdapter.getChildNodes(node) ⇒ <code>Array</code>
-Returns array of the given node's children.
+Returns the given node's children in an array.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>Array</code> - children  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L313)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -650,11 +695,11 @@ Returns array of the given node's children.
 
 <a name="TreeAdapter.getParentNode"></a>
 ### TreeAdapter.getParentNode(node) ⇒ <code>ASTNode</code>
-Returns given node's parent.
+Returns the given node's parent.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>ASTNode</code> - parent  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L329)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -662,12 +707,12 @@ Returns given node's parent.
 
 <a name="TreeAdapter.getAttrList"></a>
 ### TreeAdapter.getAttrList(node) ⇒ <code>Array</code>
-Returns array of the given node's attributes in form of the name-value pair.
+Returns the given node's attributes in an array, in the form of name-value pairs.
 Foreign attributes may contain `namespace` and `prefix` fields as well.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>Array</code> - attributes  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L346)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -675,11 +720,11 @@ Foreign attributes may contain `namespace` and `prefix` fields as well.
 
 <a name="TreeAdapter.getTagName"></a>
 ### TreeAdapter.getTagName(element) ⇒ <code>String</code>
-Returns given element's tag name.
+Returns the given element's tag name.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - tagName  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L364)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -687,11 +732,11 @@ Returns given element's tag name.
 
 <a name="TreeAdapter.getNamespaceURI"></a>
 ### TreeAdapter.getNamespaceURI(element) ⇒ <code>String</code>
-Returns given element's namespace.
+Returns the given element's namespace.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - namespaceURI  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L380)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -699,11 +744,11 @@ Returns given element's namespace.
 
 <a name="TreeAdapter.getTextNodeContent"></a>
 ### TreeAdapter.getTextNodeContent(textNode) ⇒ <code>String</code>
-Returns given text node's content.
+Returns the given text node's content.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - text  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L396)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -711,11 +756,11 @@ Returns given text node's content.
 
 <a name="TreeAdapter.getTextNodeContent"></a>
 ### TreeAdapter.getTextNodeContent(commentNode) ⇒ <code>String</code>
-Returns given comment node's content.
+Returns the given comment node's content.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - commentText  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L412)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -723,11 +768,11 @@ Returns given comment node's content.
 
 <a name="TreeAdapter.getDocumentTypeNodeName"></a>
 ### TreeAdapter.getDocumentTypeNodeName(doctypeNode) ⇒ <code>String</code>
-Returns given document type node's name.
+Returns the given document type node's name.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - name  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L428)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -735,11 +780,11 @@ Returns given document type node's name.
 
 <a name="TreeAdapter.getDocumentTypeNodePublicId"></a>
 ### TreeAdapter.getDocumentTypeNodePublicId(doctypeNode) ⇒ <code>String</code>
-Returns given document type node's public identifier.
+Returns the given document type node's public identifier.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - publicId  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L444)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -747,11 +792,11 @@ Returns given document type node's public identifier.
 
 <a name="TreeAdapter.getDocumentTypeNodeSystemId"></a>
 ### TreeAdapter.getDocumentTypeNodeSystemId(doctypeNode) ⇒ <code>String</code>
-Returns given document type node's system identifier.
+Returns the given document type node's system identifier.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
 **Returns**: <code>String</code> - systemId  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L460)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -759,10 +804,10 @@ Returns given document type node's system identifier.
 
 <a name="TreeAdapter.isTextNode"></a>
 ### TreeAdapter.isTextNode(node) ⇒ <code>Boolean</code>
-Determines if given node is a text node.
+Determines if the given node is a text node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L477)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -770,10 +815,10 @@ Determines if given node is a text node.
 
 <a name="TreeAdapter.isCommentNode"></a>
 ### TreeAdapter.isCommentNode(node) ⇒ <code>Boolean</code>
-Determines if given node is a comment node.
+Determines if the given node is a comment node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L493)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -781,10 +826,10 @@ Determines if given node is a comment node.
 
 <a name="TreeAdapter.isDocumentTypeNode"></a>
 ### TreeAdapter.isDocumentTypeNode(node) ⇒ <code>Boolean</code>
-Determines if given node is a document type node.
+Determines if the given node is a document type node.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L509)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -792,10 +837,10 @@ Determines if given node is a document type node.
 
 <a name="TreeAdapter.isElementNode"></a>
 ### TreeAdapter.isElementNode(node) ⇒ <code>Boolean</code>
-Determines if given node is an element.
+Determines if the given node is an element.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
-**See**: [default implementation.](https://github.com/inikulin/parse5/blob/master/lib/tree_adapters)  
+**See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L525)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -804,10 +849,10 @@ Determines if given node is an element.
 
 # FAQ
 
-## Q: I want to work with my own document tree format. How can I achieve this?
+## Q: I want to work with my own document tree format. How can I do this?
 
-You can create a custom tree adapter so parse5 can work with your own DOM-tree implementation.
-Then just pass it to the parser or serializer via option:
+You can create a custom tree adapter, so that parse5 can work with your own DOM-tree implementation.
+Then pass it to the parser or serializer via the `treeAdapter` option:
 
 ```js
 var parse5 = require('parse5');
@@ -820,22 +865,61 @@ var document = parse5.parse('<div></div>', { treeAdapter: myTreeAdapter });
 
 var html = parse5.serialize(document, { treeAdapter: myTreeAdapter });
 ```
-You can find description of the methods which should be exposed by tree adapter and links to their
-default implementation in the [API reference](#TreeAdapter).
+Refer to the [API reference](#TreeAdapter) for the description of methods that should be exposed by the tree adapter, as well as links to their
+default implementation.
+
+## Q: How can I use parse5 in the browser?
+
+Compile it with [browserify](http://browserify.org/) and you're set.
+
+## Q: I'm parsing `<img src="foo">` with the `SAXParser` and I expect the `selfClosing` flag to be `true` for the `<img>` tag. But it's not. Is there something wrong with the parser?
+
+No. A self-closing tag is a tag that has a `/` before the closing bracket. E.g: `<br/>`, `<meta/>`.
+In the provided example, the tag simply doesn't have an end tag. Self-closing tags and tags without end tags are treated differently by the
+parser: in case of a self-closing tag, the parser does not look up for the corresponding closing tag and expects the element not to have any content.
+But if a start tag is not self-closing, the parser treats everything that follows it (with a few exceptions) as the element content.
+However, if the start tag is in the list of [void elements](https://html.spec.whatwg.org/multipage/syntax.html#void-elements), the parser expects the corresponding
+element not to have content and behaves in the same way as if the element was self-closing. So, semantically, if an element is
+void, self-closing tags and tags without closing tags are equivalent, but it's not true for other tags.
+
+**TL;DR**: `selfClosing` is a part of lexical information and is set only if the tag has `/` before the closing bracket in the source code.
+
+## Q: I have some weird output from the parser, seems like a bug.
+
+Most likely, it's not. There are a lot of weird edge cases in HTML5 parsing algorithm, e.g.:
+```html
+<b>1<p>2</b>3</p>
+```
+
+will be parsed as
+
+```html
+<b>1</b><p><b>2</b>3</p>
+```
+
+Just try it in the latest version of your browser before submitting an issue.
+
 
 # Version history
 ## 2.0.0
- * Add: [ParserStream](http://inikulin.github.io/parse5/#parse5+ParserStream) with the scripting support.
- * Add: [SerializerStream](http://inikulin.github.io/parse5/#parse5+SerializerStream)
+ * Add: [ParserStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+ParserStream) with the scripting support.
+ * Add: [SerializerStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SerializerStream)
  * Add: Line/column location info.
- * Enhancement (**breaking**): `SimpleApiParser` was renamed to [SAXParser](http://inikulin.github.io/parse5/#parse5+SAXParser).
- * Enhancement (**breaking**): [SAXParser](http://inikulin.github.io/parse5/#parse5+SAXParser) is the [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
+ * Update (**breaking**): `SimpleApiParser` was renamed to [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser).
+ * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) is the [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
    now.
- * Enhancement (**breaking**): [SAXParser](http://inikulin.github.io/parse5/#parse5+SAXParser) handler subscription is done via events now.
- * Add: [SAXParser.stop()](http://inikulin.github.io/parse5/#parse5+SAXParser+stop)
- * Add (**breaking**): [parse5.parse()](http://inikulin.github.io/parse5/#parse5+parse) and [parse5.parseFragment()](http://inikulin.github.io/parse5/#parse5+parseFragment)
+ * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) handler subscription is done via events now.
+ * Add: [SAXParser.stop()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser+stop)
+ * Add (**breaking**): [parse5.parse()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parse) and [parse5.parseFragment()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parseFragment)
    methods as replacement for the `Parser` class.
- * Add (**breaking**): [parse5.serialize()](http://inikulin.github.io/parse5/#parse5+serialized) method as replacement for the `Serializer` class.
+ * Add (**breaking**): [parse5.serialize()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+serialized) method as replacement for the `Serializer` class.
+ * Update: parsing algorithm was updated with the latest [HTML spec](https://html.spec.whatwg.org/) changes.
+ * Remove (**breaking**): `decodeHtmlEntities` and `encodeHtmlEntities` options. [Discussion](https://github.com/inikulin/parse5/issues/75).
+ * Add (**breaking**): [TreeAdapter.setTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.setTemplateContent) and [TreeAdapter.getTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.getTemplateContent) methods. (GH [#78](https://github.com/inikulin/parse5/issues/78)).
+
+
+## 1.5.1
+ * Fix: Qualified tag name emission in Serializer (GH [#79](https://github.com/inikulin/parse5/issues/79)).
 
 ## 1.5.0
  * Add: Location info for the element start and end tags (by @sakagg).
