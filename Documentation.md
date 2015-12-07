@@ -191,7 +191,7 @@ var http = require('http');
 var fs = require('fs');
 
 var file = fs.createWriteStream('/home/google.com.html');
-var parser = new SAXParser();
+var parser = new parse5.SAXParser();
 
 parser.on('text', function(text) {
  // Handle page text content
