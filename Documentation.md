@@ -45,11 +45,11 @@ For more advanced examples, see [API reference](#api-reference) and [FAQ](#faq).
 </dl>
 ## Typedefs
 <dl>
-<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
-<dd></dd>
 <dt><a href="#ElementLocationInfo">ElementLocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#LocationInfo">LocationInfo</a> : <code>Object</code></dt>
+<dd></dd>
+<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#SAXParserOptions">SAXParserOptions</a> : <code>Object</code></dt>
 <dd></dd>
@@ -404,16 +404,6 @@ var html = parse5.serialize(document);
 // Serializes the <body> element content.
 var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 ```
-<a name="ParserOptions"></a>
-## ParserOptions : <code>Object</code>
-**Kind**: global typedef  
-**Properties**
-
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has the `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If the element was implicitly created by the parser it's `__location` property will be `null`. |
-| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies the resulting tree format. |
-
 <a name="ElementLocationInfo"></a>
 ## ElementLocationInfo : <code>Object</code>
 **Kind**: global typedef  
@@ -436,6 +426,16 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | col | <code>Number</code> | One-based column index |
 | startOffset | <code>Number</code> | Zero-based first character index |
 | endOffset | <code>Number</code> | Zero-based last character index |
+
+<a name="ParserOptions"></a>
+## ParserOptions : <code>Object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has the `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If the element was implicitly created by the parser it's `__location` property will be `null`. |
+| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies the resulting tree format. |
 
 <a name="SAXParserOptions"></a>
 ## SAXParserOptions : <code>Object</code>
@@ -467,7 +467,7 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
   * [.appendChild(parentNode, newNode)](#TreeAdapter.appendChild)
   * [.insertBefore(parentNode, newNode, referenceNode)](#TreeAdapter.insertBefore)
   * [.setTemplateContent(templateElement, contentTemplate)](#TreeAdapter.setTemplateContent)
-  * [.getTemplateContent(templateElement)](#TreeAdapter.getTemplateContent) ⇒ <code>Boolean</code>
+  * [.getTemplateContent(templateElement)](#TreeAdapter.getTemplateContent) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
   * [.setDocumentType(document, name, publicId, systemId)](#TreeAdapter.setDocumentType)
   * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode)
   * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode) ⇒ <code>Boolean</code>
@@ -569,7 +569,7 @@ Sets the <template> element content element.
 | contentTemplate | <code>ASTNode.&lt;DocumentFragment&gt;</code> | Content element. |
 
 <a name="TreeAdapter.getTemplateContent"></a>
-### TreeAdapter.getTemplateContent(templateElement) ⇒ <code>Boolean</code>
+### TreeAdapter.getTemplateContent(templateElement) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
 Returns the <template> element content element.
 
 **Kind**: static method of <code>[TreeAdapter](#TreeAdapter)</code>  
@@ -577,7 +577,7 @@ Returns the <template> element content element.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| templateElement | <code>ASTNode.&lt;DocumentFragment&gt;</code> | <template> element. |
+| templateElement | <code>ASTNode.&lt;TemplateElement&gt;</code> | <template> element. |
 
 <a name="TreeAdapter.setDocumentType"></a>
 ### TreeAdapter.setDocumentType(document, name, publicId, systemId)
