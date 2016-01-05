@@ -49,6 +49,8 @@ For more advanced examples, see [API reference](#api-reference) and [FAQ](#faq).
 <dd></dd>
 <dt><a href="#LocationInfo">LocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
+<dt><a href="#StartTagLocationInfo">StartTagLocationInfo</a> : <code>Object</code></dt>
+<dd></dd>
 <dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#SAXParserOptions">SAXParserOptions</a> : <code>Object</code></dt>
@@ -242,7 +244,7 @@ Raised when the parser encounters a start tag.
 | name | <code>String</code> | Tag name. |
 | attributes | <code>String</code> | List of attributes in the `{ key: String, value: String }` form. |
 | selfClosing | <code>Boolean</code> | Indicates if the tag is self-closing. |
-| [location] | <code>[LocationInfo](#LocationInfo)</code> | Start tag source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
+| [location] | <code>[StartTagLocationInfo](#StartTagLocationInfo)</code> | Start tag source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_endTag"></a>
 #### "endTag" (name, [location])
@@ -407,13 +409,13 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 <a name="ElementLocationInfo"></a>
 ## ElementLocationInfo : <code>Object</code>
 **Kind**: global typedef  
-**Extends:** <code>[LocationInfo](#LocationInfo)</code>  
+**Extends:** <code>[StartTagLocationInfo](#StartTagLocationInfo)</code>  
 **Properties**
 
 | Name | Type | Description |
 | --- | --- | --- |
-| startTag | <code>[LocationInfo](#LocationInfo)</code> | Element's start tag [LocationInfo](#LocationInfo). |
-| endTag | <code>[LocationInfo](#LocationInfo)</code> | Element's end tag [LocationInfo](#LocationInfo). |
+| startTag | <code>[StartTagLocationInfo](#StartTagLocationInfo)</code> | Element's start tag location info. |
+| endTag | <code>[LocationInfo](#LocationInfo)</code> | Element's end tag location info. |
 
 <a name="LocationInfo"></a>
 ## LocationInfo : <code>Object</code>
@@ -426,6 +428,16 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | col | <code>Number</code> | One-based column index |
 | startOffset | <code>Number</code> | Zero-based first character index |
 | endOffset | <code>Number</code> | Zero-based last character index |
+
+<a name="StartTagLocationInfo"></a>
+## StartTagLocationInfo : <code>Object</code>
+**Kind**: global typedef  
+**Extends:** <code>[LocationInfo](#LocationInfo)</code>  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| attrs | <code>Dictionary.&lt;String, LocationInfo&gt;</code> | Start tag attributes' location info. |
 
 <a name="ParserOptions"></a>
 ## ParserOptions : <code>Object</code>
@@ -444,7 +456,7 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) object as its last argument. |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) (or [StartTagLocationInfo](#StartTagLocationInfo)) object as its last argument. |
 
 <a name="SerializerOptions"></a>
 ## SerializerOptions : <code>Object</code>
@@ -900,6 +912,12 @@ Just try it in the latest version of your browser before submitting an issue.
 
 
 # Version history
+
+## 2.1.0
+ * Add: location info for attributes (GH [#43](https://github.com/inikulin/parse5/issues/43)) (by [@sakagg](https://github.com/sakagg)
+  and [@yyx990803](https://github.com/yyx990803)).
+ * Fixed: `parseFragment` with `locationInfo` regression when parsing `<template>` (by [@yyx990803](https://github.com/yyx990803)).
+
 ## 2.0.2
  * Fixed: yet another case of incorrect `parseFragment` arguments fallback (GH [#84](https://github.com/inikulin/parse5/issues/84)).
 
@@ -928,7 +946,7 @@ Just try it in the latest version of your browser before submitting an issue.
  * Fix: Qualified tag name emission in Serializer (GH [#79](https://github.com/inikulin/parse5/issues/79)).
 
 ## 1.5.0
- * Add: Location info for the element start and end tags (by @sakagg).
+ * Add: Location info for the element start and end tags (by [@sakagg](https://github.com/sakagg)).
 
 ## 1.4.2
  * Fix: htmlparser2 tree adapter `DocumentType.data` property rendering (GH [#45](https://github.com/inikulin/parse5/issues/45)).
