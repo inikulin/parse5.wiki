@@ -916,7 +916,8 @@ Just try it in the latest version of your browser before submitting an issue.
 ## 2.1.0
  * Add: location info for attributes (GH [#43](https://github.com/inikulin/parse5/issues/43)) (by [@sakagg](https://github.com/sakagg)
   and [@yyx990803](https://github.com/yyx990803)).
- * Fixed: `parseFragment` with `locationInfo` regression when parsing `<template>` (by [@yyx990803](https://github.com/yyx990803)).
+ * Fixed: `parseFragment` with `locationInfo` regression when parsing `<template>`(GH [#90](https://github.com/inikulin/parse5/issues/90))
+  (by [@yyx990803](https://github.com/yyx990803)).
 
 ## 2.0.2
  * Fixed: yet another case of incorrect `parseFragment` arguments fallback (GH [#84](https://github.com/inikulin/parse5/issues/84)).
