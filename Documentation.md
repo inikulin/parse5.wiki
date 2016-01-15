@@ -913,6 +913,9 @@ Just try it in the latest version of your browser before submitting an issue.
 
 # Version history
 
+## 2.1.2
+ * Fixed: SAX parser silently exits on big files (GH [#97](https://github.com/inikulin/parse5/issues/97))
+
 ## 2.1.1
  * Fixed: location info not attached for empty attributes (GH [#96](https://github.com/inikulin/parse5/issues/96))
  (by [@yyx990803](https://github.com/yyx990803)).
