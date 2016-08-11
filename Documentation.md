@@ -39,62 +39,69 @@ For more advanced examples, see [API reference](#api-reference) and [FAQ](#faq).
 
 # API Reference
 ## Objects
+
 <dl>
 <dt><a href="#parse5">parse5</a> : <code>object</code></dt>
 <dd></dd>
 </dl>
+
 ## Typedefs
+
 <dl>
+<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
+<dd></dd>
 <dt><a href="#ElementLocationInfo">ElementLocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#LocationInfo">LocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#StartTagLocationInfo">StartTagLocationInfo</a> : <code>Object</code></dt>
 <dd></dd>
-<dt><a href="#ParserOptions">ParserOptions</a> : <code>Object</code></dt>
+<dt><a href="#SerializerOptions">SerializerOptions</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#SAXParserOptions">SAXParserOptions</a> : <code>Object</code></dt>
-<dd></dd>
-<dt><a href="#SerializerOptions">SerializerOptions</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#TreeAdapter">TreeAdapter</a> : <code>Object</code></dt>
 <dd></dd>
 </dl>
+
 <a name="parse5"></a>
+
 ## parse5 : <code>object</code>
 **Kind**: global namespace  
 
 * [parse5](#parse5) : <code>object</code>
-  * [.ParserStream](#parse5+ParserStream) ⇐ <code>stream.Writable</code>
-    * [new ParserStream(options)](#new_parse5+ParserStream_new)
-    * [.document](#parse5+ParserStream+document) : <code>ASTNode.&lt;document&gt;</code>
-    * ["script" (scriptElement, documentWrite(html), resume)](#parse5+ParserStream+event_script)
-  * [.SAXParser](#parse5+SAXParser) ⇐ <code>stream.Transform</code>
-    * [new SAXParser(options)](#new_parse5+SAXParser_new)
-    * [.stop()](#parse5+SAXParser+stop)
-    * ["startTag" (name, attrs, selfClosing, [location])](#parse5+SAXParser+event_startTag)
-    * ["endTag" (name, [location])](#parse5+SAXParser+event_endTag)
-    * ["comment" (text, [location])](#parse5+SAXParser+event_comment)
-    * ["doctype" (name, publicId, systemId, [location])](#parse5+SAXParser+event_doctype)
-    * ["text" (text, [location])](#parse5+SAXParser+event_text)
-  * [.SerializerStream](#parse5+SerializerStream) ⇐ <code>stream.Readable</code>
-    * [new SerializerStream(node, [options])](#new_parse5+SerializerStream_new)
-  * [.treeAdapters](#parse5+treeAdapters)
-  * [.parse(html, [options])](#parse5+parse) ⇒ <code>ASTNode.&lt;Document&gt;</code>
-  * [.parseFragment([fragmentContext], html, [options])](#parse5+parseFragment) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
-  * [.serialize(node, [options])](#parse5+serialize) ⇒ <code>String</code>
+    * [.ParserStream](#parse5+ParserStream) ⇐ <code>stream.Writable</code>
+        * [new ParserStream(options)](#new_parse5+ParserStream_new)
+        * [.document](#parse5+ParserStream+document) : <code>ASTNode.&lt;document&gt;</code>
+        * ["script" (scriptElement, documentWrite(html), resume)](#parse5+ParserStream+event_script)
+    * [.SerializerStream](#parse5+SerializerStream) ⇐ <code>stream.Readable</code>
+        * [new SerializerStream(node, [options])](#new_parse5+SerializerStream_new)
+    * [.SAXParser](#parse5+SAXParser) ⇐ <code>stream.Transform</code>
+        * [new SAXParser(options)](#new_parse5+SAXParser_new)
+        * [.stop()](#parse5+SAXParser+stop)
+        * ["startTag" (name, attrs, selfClosing, [location])](#parse5+SAXParser+event_startTag)
+        * ["endTag" (name, [location])](#parse5+SAXParser+event_endTag)
+        * ["comment" (text, [location])](#parse5+SAXParser+event_comment)
+        * ["doctype" (name, publicId, systemId, [location])](#parse5+SAXParser+event_doctype)
+        * ["text" (text, [location])](#parse5+SAXParser+event_text)
+    * [.treeAdapters](#parse5+treeAdapters)
+    * [.parse(html, [options])](#parse5+parse) ⇒ <code>ASTNode.&lt;Document&gt;</code>
+    * [.parseFragment([fragmentContext], html, [options])](#parse5+parseFragment) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
+    * [.serialize(node, [options])](#parse5+serialize) ⇒ <code>String</code>
 
 <a name="parse5+ParserStream"></a>
+
 ### parse5.ParserStream ⇐ <code>stream.Writable</code>
 **Kind**: instance class of <code>[parse5](#parse5)</code>  
 **Extends:** <code>stream.Writable</code>  
 
 * [.ParserStream](#parse5+ParserStream) ⇐ <code>stream.Writable</code>
-  * [new ParserStream(options)](#new_parse5+ParserStream_new)
-  * [.document](#parse5+ParserStream+document) : <code>ASTNode.&lt;document&gt;</code>
-  * ["script" (scriptElement, documentWrite(html), resume)](#parse5+ParserStream+event_script)
+    * [new ParserStream(options)](#new_parse5+ParserStream_new)
+    * [.document](#parse5+ParserStream+document) : <code>ASTNode.&lt;document&gt;</code>
+    * ["script" (scriptElement, documentWrite(html), resume)](#parse5+ParserStream+event_script)
 
 <a name="new_parse5+ParserStream_new"></a>
+
 #### new ParserStream(options)
 Streaming HTML parser with scripting support.
 A [writable stream](https://nodejs.org/api/stream.html#stream_class_stream_writable).
@@ -121,11 +128,13 @@ http.get('http://google.com', function(res) {
 });
 ```
 <a name="parse5+ParserStream+document"></a>
+
 #### parserStream.document : <code>ASTNode.&lt;document&gt;</code>
 The resulting document node.
 
 **Kind**: instance property of <code>[ParserStream](#parse5+ParserStream)</code>  
 <a name="parse5+ParserStream+event_script"></a>
+
 #### "script" (scriptElement, documentWrite(html), resume)
 Raised then parser encounters a `<script>` element.
 If this event has listeners, parsing will be suspended once it is emitted.
@@ -160,21 +169,53 @@ parser.on('script', function(scriptElement, documentWrite, resume) {
 
 parser.end('<script src="example.com/script.js"></script>');
 ```
+<a name="parse5+SerializerStream"></a>
+
+### parse5.SerializerStream ⇐ <code>stream.Readable</code>
+**Kind**: instance class of <code>[parse5](#parse5)</code>  
+**Extends:** <code>stream.Readable</code>  
+<a name="new_parse5+SerializerStream_new"></a>
+
+#### new SerializerStream(node, [options])
+Streaming AST node to an HTML serializer.
+A [readable stream](https://nodejs.org/api/stream.html#stream_class_stream_readable).
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| node | <code>ASTNode</code> | Node to serialize. |
+| [options] | <code>[SerializerOptions](#SerializerOptions)</code> | Serialization options. |
+
+**Example**  
+```js
+var parse5 = require('parse5');
+var fs = require('fs');
+
+var file = fs.createWriteStream('/home/index.html');
+
+// Serializes the parsed document to HTML and writes it to the file.
+var document = parse5.parse('<body>Who is John Galt?</body>');
+var serializer = new parse5.SerializerStream(document);
+
+serializer.pipe(file);
+```
 <a name="parse5+SAXParser"></a>
+
 ### parse5.SAXParser ⇐ <code>stream.Transform</code>
 **Kind**: instance class of <code>[parse5](#parse5)</code>  
 **Extends:** <code>stream.Transform</code>  
 
 * [.SAXParser](#parse5+SAXParser) ⇐ <code>stream.Transform</code>
-  * [new SAXParser(options)](#new_parse5+SAXParser_new)
-  * [.stop()](#parse5+SAXParser+stop)
-  * ["startTag" (name, attrs, selfClosing, [location])](#parse5+SAXParser+event_startTag)
-  * ["endTag" (name, [location])](#parse5+SAXParser+event_endTag)
-  * ["comment" (text, [location])](#parse5+SAXParser+event_comment)
-  * ["doctype" (name, publicId, systemId, [location])](#parse5+SAXParser+event_doctype)
-  * ["text" (text, [location])](#parse5+SAXParser+event_text)
+    * [new SAXParser(options)](#new_parse5+SAXParser_new)
+    * [.stop()](#parse5+SAXParser+stop)
+    * ["startTag" (name, attrs, selfClosing, [location])](#parse5+SAXParser+event_startTag)
+    * ["endTag" (name, [location])](#parse5+SAXParser+event_endTag)
+    * ["comment" (text, [location])](#parse5+SAXParser+event_comment)
+    * ["doctype" (name, publicId, systemId, [location])](#parse5+SAXParser+event_doctype)
+    * ["text" (text, [location])](#parse5+SAXParser+event_text)
 
 <a name="new_parse5+SAXParser_new"></a>
+
 #### new SAXParser(options)
 Streaming [SAX](https://en.wikipedia.org/wiki/Simple_API_for_XML)-style HTML parser.
 A [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
@@ -207,6 +248,7 @@ http.get('http://google.com', function(res) {
 });
 ```
 <a name="parse5+SAXParser+stop"></a>
+
 #### saxParser.stop()
 Stops parsing. Useful if you want the parser to stop consuming CPU time once you've obtained the desired info
 from the input stream. Doesn't prevent piping, so that data will flow through the parser as usual.
@@ -234,6 +276,7 @@ http.get('http://google.com', function(res) {
 });
 ```
 <a name="parse5+SAXParser+event_startTag"></a>
+
 #### "startTag" (name, attrs, selfClosing, [location])
 Raised when the parser encounters a start tag.
 
@@ -247,6 +290,7 @@ Raised when the parser encounters a start tag.
 | [location] | <code>[StartTagLocationInfo](#StartTagLocationInfo)</code> | Start tag source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_endTag"></a>
+
 #### "endTag" (name, [location])
 Raised then parser encounters an end tag.
 
@@ -258,6 +302,7 @@ Raised then parser encounters an end tag.
 | [location] | <code>[LocationInfo](#LocationInfo)</code> | End tag source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_comment"></a>
+
 #### "comment" (text, [location])
 Raised then parser encounters a comment.
 
@@ -269,6 +314,7 @@ Raised then parser encounters a comment.
 | [location] | <code>[LocationInfo](#LocationInfo)</code> | Comment source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_doctype"></a>
+
 #### "doctype" (name, publicId, systemId, [location])
 Raised then parser encounters a [document type declaration](https://en.wikipedia.org/wiki/Document_type_declaration).
 
@@ -282,6 +328,7 @@ Raised then parser encounters a [document type declaration](https://en.wikipedia
 | [location] | <code>[LocationInfo](#LocationInfo)</code> | Document type declaration source code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
 <a name="parse5+SAXParser+event_text"></a>
+
 #### "text" (text, [location])
 Raised then parser encounters text content.
 
@@ -292,35 +339,8 @@ Raised then parser encounters text content.
 | text | <code>String</code> | Text content. |
 | [location] | <code>[LocationInfo](#LocationInfo)</code> | Text content code location info. Available if location info is enabled in [SAXParserOptions](#SAXParserOptions). |
 
-<a name="parse5+SerializerStream"></a>
-### parse5.SerializerStream ⇐ <code>stream.Readable</code>
-**Kind**: instance class of <code>[parse5](#parse5)</code>  
-**Extends:** <code>stream.Readable</code>  
-<a name="new_parse5+SerializerStream_new"></a>
-#### new SerializerStream(node, [options])
-Streaming AST node to an HTML serializer.
-A [readable stream](https://nodejs.org/api/stream.html#stream_class_stream_readable).
-
-
-| Param | Type | Description |
-| --- | --- | --- |
-| node | <code>ASTNode</code> | Node to serialize. |
-| [options] | <code>[SerializerOptions](#SerializerOptions)</code> | Serialization options. |
-
-**Example**  
-```js
-var parse5 = require('parse5');
-var fs = require('fs');
-
-var file = fs.createWriteStream('/home/index.html');
-
-// Serializes the parsed document to HTML and writes it to the file.
-var document = parse5.parse('<body>Who is John Galt?</body>');
-var serializer = new parse5.SerializerStream(document);
-
-serializer.pipe(file);
-```
 <a name="parse5+treeAdapters"></a>
+
 ### parse5.treeAdapters
 Provides built-in tree adapters that can be used for parsing and serialization.
 
@@ -343,6 +363,7 @@ var document = parse5.parse('<div></div>', { treeAdapter: parse5.treeAdapters.de
 var serializer = new parse5.SerializerStream(node, { treeAdapter: parse5.treeAdapters.htmlparser2 });
 ```
 <a name="parse5+parse"></a>
+
 ### parse5.parse(html, [options]) ⇒ <code>ASTNode.&lt;Document&gt;</code>
 Parses an HTML string.
 
@@ -361,6 +382,7 @@ var parse5 = require('parse5');
 var document = parse5.parse('<!DOCTYPE html><html><head></head><body>Hi there!</body></html>');
 ```
 <a name="parse5+parseFragment"></a>
+
 ### parse5.parseFragment([fragmentContext], html, [options]) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
 Parses an HTML fragment.
 
@@ -383,6 +405,7 @@ var documentFragment = parse5.parseFragment('<table></table>');
 var trFragment = parser.parseFragment(documentFragment.childNodes[0], '<tr><td>Shake it, baby</td></tr>');
 ```
 <a name="parse5+serialize"></a>
+
 ### parse5.serialize(node, [options]) ⇒ <code>String</code>
 Serializes an AST node to an HTML string.
 
@@ -406,7 +429,19 @@ var html = parse5.serialize(document);
 // Serializes the <body> element content.
 var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 ```
+<a name="ParserOptions"></a>
+
+## ParserOptions : <code>Object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has the `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If the element was implicitly created by the parser it's `__location` property will be `null`. |
+| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies the resulting tree format. |
+
 <a name="ElementLocationInfo"></a>
+
 ## ElementLocationInfo : <code>Object</code>
 **Kind**: global typedef  
 **Extends:** <code>[StartTagLocationInfo](#StartTagLocationInfo)</code>  
@@ -418,6 +453,7 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | endTag | <code>[LocationInfo](#LocationInfo)</code> | Element's end tag location info. |
 
 <a name="LocationInfo"></a>
+
 ## LocationInfo : <code>Object</code>
 **Kind**: global typedef  
 **Properties**
@@ -430,6 +466,7 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | endOffset | <code>Number</code> | Zero-based last character index |
 
 <a name="StartTagLocationInfo"></a>
+
 ## StartTagLocationInfo : <code>Object</code>
 **Kind**: global typedef  
 **Extends:** <code>[LocationInfo](#LocationInfo)</code>  
@@ -439,26 +476,8 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | --- | --- | --- |
 | attrs | <code>Dictionary.&lt;String, LocationInfo&gt;</code> | Start tag attributes' location info. |
 
-<a name="ParserOptions"></a>
-## ParserOptions : <code>Object</code>
-**Kind**: global typedef  
-**Properties**
-
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the nodes. When enabled, each node (except root node) has the `__location` property. In case the node is not an empty element, `__location` will be [ElementLocationInfo](#ElementLocationInfo) object, otherwise it's [LocationInfo](#LocationInfo). If the element was implicitly created by the parser it's `__location` property will be `null`. |
-| treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies the resulting tree format. |
-
-<a name="SAXParserOptions"></a>
-## SAXParserOptions : <code>Object</code>
-**Kind**: global typedef  
-**Properties**
-
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) (or [StartTagLocationInfo](#StartTagLocationInfo)) object as its last argument. |
-
 <a name="SerializerOptions"></a>
+
 ## SerializerOptions : <code>Object</code>
 **Kind**: global typedef  
 **Properties**
@@ -467,43 +486,55 @@ var bodyInnerHtml = parse5.serialize(document.childNodes[0].childNodes[1]);
 | --- | --- | --- | --- |
 | treeAdapter | <code>[TreeAdapter](#TreeAdapter)</code> | <code>parse5.treeAdapters.default</code> | Specifies input tree format. |
 
+<a name="SAXParserOptions"></a>
+
+## SAXParserOptions : <code>Object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| locationInfo | <code>Boolean</code> | <code>false</code> | Enables source code location information for the tokens. When enabled, each token event handler will receive [LocationInfo](#LocationInfo) (or [StartTagLocationInfo](#StartTagLocationInfo)) object as its last argument. |
+
 <a name="TreeAdapter"></a>
+
 ## TreeAdapter : <code>Object</code>
 **Kind**: global typedef  
 
 * [TreeAdapter](#TreeAdapter) : <code>Object</code>
-  * [.createDocument()](#TreeAdapter.createDocument) ⇒ <code>ASTNode.&lt;Document&gt;</code>
-  * [.createDocumentFragment()](#TreeAdapter.createDocumentFragment) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
-  * [.createElement(tagName, namespaceURI, attrs)](#TreeAdapter.createElement) ⇒ <code>ASTNode.&lt;Element&gt;</code>
-  * [.createCommentNode(data)](#TreeAdapter.createCommentNode) ⇒ <code>ASTNode.&lt;CommentNode&gt;</code>
-  * [.appendChild(parentNode, newNode)](#TreeAdapter.appendChild)
-  * [.insertBefore(parentNode, newNode, referenceNode)](#TreeAdapter.insertBefore)
-  * [.setTemplateContent(templateElement, contentTemplate)](#TreeAdapter.setTemplateContent)
-  * [.getTemplateContent(templateElement)](#TreeAdapter.getTemplateContent) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
-  * [.setDocumentType(document, name, publicId, systemId)](#TreeAdapter.setDocumentType)
-  * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode)
-  * [.isQuirksMode(document)](#TreeAdapter.isQuirksMode) ⇒ <code>Boolean</code>
-  * [.detachNode(node)](#TreeAdapter.detachNode)
-  * [.insertText(parentNode, text)](#TreeAdapter.insertText)
-  * [.insertTextBefore(parentNode, text, referenceNode)](#TreeAdapter.insertTextBefore)
-  * [.adoptAttributes(recipientNode, attrs)](#TreeAdapter.adoptAttributes)
-  * [.getFirstChild(node)](#TreeAdapter.getFirstChild) ⇒ <code>ASTNode</code>
-  * [.getChildNodes(node)](#TreeAdapter.getChildNodes) ⇒ <code>Array</code>
-  * [.getParentNode(node)](#TreeAdapter.getParentNode) ⇒ <code>ASTNode</code>
-  * [.getAttrList(node)](#TreeAdapter.getAttrList) ⇒ <code>Array</code>
-  * [.getTagName(element)](#TreeAdapter.getTagName) ⇒ <code>String</code>
-  * [.getNamespaceURI(element)](#TreeAdapter.getNamespaceURI) ⇒ <code>String</code>
-  * [.getTextNodeContent(textNode)](#TreeAdapter.getTextNodeContent) ⇒ <code>String</code>
-  * [.getCommentNodeContent(commentNode)](#TreeAdapter.getCommentNodeContent) ⇒ <code>String</code>
-  * [.getDocumentTypeNodeName(doctypeNode)](#TreeAdapter.getDocumentTypeNodeName) ⇒ <code>String</code>
-  * [.getDocumentTypeNodePublicId(doctypeNode)](#TreeAdapter.getDocumentTypeNodePublicId) ⇒ <code>String</code>
-  * [.getDocumentTypeNodeSystemId(doctypeNode)](#TreeAdapter.getDocumentTypeNodeSystemId) ⇒ <code>String</code>
-  * [.isTextNode(node)](#TreeAdapter.isTextNode) ⇒ <code>Boolean</code>
-  * [.isCommentNode(node)](#TreeAdapter.isCommentNode) ⇒ <code>Boolean</code>
-  * [.isDocumentTypeNode(node)](#TreeAdapter.isDocumentTypeNode) ⇒ <code>Boolean</code>
-  * [.isElementNode(node)](#TreeAdapter.isElementNode) ⇒ <code>Boolean</code>
+    * [.createDocument()](#TreeAdapter.createDocument) ⇒ <code>ASTNode.&lt;Document&gt;</code>
+    * [.createDocumentFragment()](#TreeAdapter.createDocumentFragment) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
+    * [.createElement(tagName, namespaceURI, attrs)](#TreeAdapter.createElement) ⇒ <code>ASTNode.&lt;Element&gt;</code>
+    * [.createCommentNode(data)](#TreeAdapter.createCommentNode) ⇒ <code>ASTNode.&lt;CommentNode&gt;</code>
+    * [.appendChild(parentNode, newNode)](#TreeAdapter.appendChild)
+    * [.insertBefore(parentNode, newNode, referenceNode)](#TreeAdapter.insertBefore)
+    * [.setTemplateContent(templateElement, contentTemplate)](#TreeAdapter.setTemplateContent)
+    * [.getTemplateContent(templateElement)](#TreeAdapter.getTemplateContent) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
+    * [.setDocumentType(document, name, publicId, systemId)](#TreeAdapter.setDocumentType)
+    * [.setQuirksMode(document)](#TreeAdapter.setQuirksMode)
+    * [.isQuirksMode(document)](#TreeAdapter.isQuirksMode) ⇒ <code>Boolean</code>
+    * [.detachNode(node)](#TreeAdapter.detachNode)
+    * [.insertText(parentNode, text)](#TreeAdapter.insertText)
+    * [.insertTextBefore(parentNode, text, referenceNode)](#TreeAdapter.insertTextBefore)
+    * [.adoptAttributes(recipientNode, attrs)](#TreeAdapter.adoptAttributes)
+    * [.getFirstChild(node)](#TreeAdapter.getFirstChild) ⇒ <code>ASTNode</code>
+    * [.getChildNodes(node)](#TreeAdapter.getChildNodes) ⇒ <code>Array</code>
+    * [.getParentNode(node)](#TreeAdapter.getParentNode) ⇒ <code>ASTNode</code>
+    * [.getAttrList(node)](#TreeAdapter.getAttrList) ⇒ <code>Array</code>
+    * [.getTagName(element)](#TreeAdapter.getTagName) ⇒ <code>String</code>
+    * [.getNamespaceURI(element)](#TreeAdapter.getNamespaceURI) ⇒ <code>String</code>
+    * [.getTextNodeContent(textNode)](#TreeAdapter.getTextNodeContent) ⇒ <code>String</code>
+    * [.getCommentNodeContent(commentNode)](#TreeAdapter.getCommentNodeContent) ⇒ <code>String</code>
+    * [.getDocumentTypeNodeName(doctypeNode)](#TreeAdapter.getDocumentTypeNodeName) ⇒ <code>String</code>
+    * [.getDocumentTypeNodePublicId(doctypeNode)](#TreeAdapter.getDocumentTypeNodePublicId) ⇒ <code>String</code>
+    * [.getDocumentTypeNodeSystemId(doctypeNode)](#TreeAdapter.getDocumentTypeNodeSystemId) ⇒ <code>String</code>
+    * [.isTextNode(node)](#TreeAdapter.isTextNode) ⇒ <code>Boolean</code>
+    * [.isCommentNode(node)](#TreeAdapter.isCommentNode) ⇒ <code>Boolean</code>
+    * [.isDocumentTypeNode(node)](#TreeAdapter.isDocumentTypeNode) ⇒ <code>Boolean</code>
+    * [.isElementNode(node)](#TreeAdapter.isElementNode) ⇒ <code>Boolean</code>
 
 <a name="TreeAdapter.createDocument"></a>
+
 ### TreeAdapter.createDocument() ⇒ <code>ASTNode.&lt;Document&gt;</code>
 Creates a document node.
 
@@ -511,6 +542,7 @@ Creates a document node.
 **Returns**: <code>ASTNode.&lt;Document&gt;</code> - document  
 **See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L19)  
 <a name="TreeAdapter.createDocumentFragment"></a>
+
 ### TreeAdapter.createDocumentFragment() ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
 Creates a document fragment node.
 
@@ -518,6 +550,7 @@ Creates a document fragment node.
 **Returns**: <code>ASTNode.&lt;DocumentFragment&gt;</code> - fragment  
 **See**: [default implementation.](https://github.com/inikulin/parse5/blob/tree-adapter-docs-rev/lib/tree_adapters/default.js#L37)  
 <a name="TreeAdapter.createElement"></a>
+
 ### TreeAdapter.createElement(tagName, namespaceURI, attrs) ⇒ <code>ASTNode.&lt;Element&gt;</code>
 Creates an element node.
 
@@ -532,6 +565,7 @@ Creates an element node.
 | attrs | <code>Array</code> | Attribute name-value pair array.                         Foreign attributes may contain `namespace` and `prefix` fields as well. |
 
 <a name="TreeAdapter.createCommentNode"></a>
+
 ### TreeAdapter.createCommentNode(data) ⇒ <code>ASTNode.&lt;CommentNode&gt;</code>
 Creates a comment node.
 
@@ -544,6 +578,7 @@ Creates a comment node.
 | data | <code>String</code> | Comment text. |
 
 <a name="TreeAdapter.appendChild"></a>
+
 ### TreeAdapter.appendChild(parentNode, newNode)
 Appends a child node to the given parent node.
 
@@ -556,6 +591,7 @@ Appends a child node to the given parent node.
 | newNode | <code>ASTNode</code> | Child node. |
 
 <a name="TreeAdapter.insertBefore"></a>
+
 ### TreeAdapter.insertBefore(parentNode, newNode, referenceNode)
 Inserts a child node to the given parent node before the given reference node.
 
@@ -569,6 +605,7 @@ Inserts a child node to the given parent node before the given reference node.
 | referenceNode | <code>ASTNode</code> | Reference node. |
 
 <a name="TreeAdapter.setTemplateContent"></a>
+
 ### TreeAdapter.setTemplateContent(templateElement, contentTemplate)
 Sets the `<template>` element content element.
 
@@ -581,6 +618,7 @@ Sets the `<template>` element content element.
 | contentTemplate | <code>ASTNode.&lt;DocumentFragment&gt;</code> | Content element. |
 
 <a name="TreeAdapter.getTemplateContent"></a>
+
 ### TreeAdapter.getTemplateContent(templateElement) ⇒ <code>ASTNode.&lt;DocumentFragment&gt;</code>
 Returns the `<template>` element content element.
 
@@ -592,6 +630,7 @@ Returns the `<template>` element content element.
 | templateElement | <code>ASTNode.&lt;TemplateElement&gt;</code> | `<template>` element. |
 
 <a name="TreeAdapter.setDocumentType"></a>
+
 ### TreeAdapter.setDocumentType(document, name, publicId, systemId)
 Sets the document type. If the `document` already contains a document type node, the `name`, `publicId` and `systemId`
 properties of this node will be updated with the provided values. Otherwise, creates a new document type node
@@ -608,6 +647,7 @@ with the given properties and inserts it into the `document`.
 | systemId | <code>String</code> | Document type system identifier. |
 
 <a name="TreeAdapter.setQuirksMode"></a>
+
 ### TreeAdapter.setQuirksMode(document)
 Sets the document's quirks mode flag.
 
@@ -619,6 +659,7 @@ Sets the document's quirks mode flag.
 | document | <code>ASTNode.&lt;Document&gt;</code> | Document node. |
 
 <a name="TreeAdapter.isQuirksMode"></a>
+
 ### TreeAdapter.isQuirksMode(document) ⇒ <code>Boolean</code>
 Determines if the document's quirks mode flag is set.
 
@@ -630,6 +671,7 @@ Determines if the document's quirks mode flag is set.
 | document | <code>ASTNode.&lt;Document&gt;</code> | Document node. |
 
 <a name="TreeAdapter.detachNode"></a>
+
 ### TreeAdapter.detachNode(node)
 Removes a node from its parent.
 
@@ -641,6 +683,7 @@ Removes a node from its parent.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.insertText"></a>
+
 ### TreeAdapter.insertText(parentNode, text)
 Inserts text into a node. If the last child of the node is a text node, the provided text will be appended to the
 text node content. Otherwise, inserts a new text node with the given text.
@@ -654,6 +697,7 @@ text node content. Otherwise, inserts a new text node with the given text.
 | text | <code>String</code> | Text to insert. |
 
 <a name="TreeAdapter.insertTextBefore"></a>
+
 ### TreeAdapter.insertTextBefore(parentNode, text, referenceNode)
 Inserts text into a sibling node that goes before the reference node. If this sibling node is the text node,
 the provided text will be appended to the text node content. Otherwise, inserts a new sibling text node with
@@ -669,6 +713,7 @@ the given text before the reference node.
 | referenceNode | <code>ASTNode</code> | Node to insert text before. |
 
 <a name="TreeAdapter.adoptAttributes"></a>
+
 ### TreeAdapter.adoptAttributes(recipientNode, attrs)
 Copies attributes to the given node. Only attributes that are not yet present in the node are copied.
 
@@ -681,6 +726,7 @@ Copies attributes to the given node. Only attributes that are not yet present in
 | attrs | <code>Array</code> | Attributes to copy. |
 
 <a name="TreeAdapter.getFirstChild"></a>
+
 ### TreeAdapter.getFirstChild(node) ⇒ <code>ASTNode</code>
 Returns the first child of the given node.
 
@@ -693,6 +739,7 @@ Returns the first child of the given node.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.getChildNodes"></a>
+
 ### TreeAdapter.getChildNodes(node) ⇒ <code>Array</code>
 Returns the given node's children in an array.
 
@@ -705,6 +752,7 @@ Returns the given node's children in an array.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.getParentNode"></a>
+
 ### TreeAdapter.getParentNode(node) ⇒ <code>ASTNode</code>
 Returns the given node's parent.
 
@@ -717,6 +765,7 @@ Returns the given node's parent.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.getAttrList"></a>
+
 ### TreeAdapter.getAttrList(node) ⇒ <code>Array</code>
 Returns the given node's attributes in an array, in the form of name-value pairs.
 Foreign attributes may contain `namespace` and `prefix` fields as well.
@@ -730,6 +779,7 @@ Foreign attributes may contain `namespace` and `prefix` fields as well.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.getTagName"></a>
+
 ### TreeAdapter.getTagName(element) ⇒ <code>String</code>
 Returns the given element's tag name.
 
@@ -742,6 +792,7 @@ Returns the given element's tag name.
 | element | <code>ASTNode.&lt;Element&gt;</code> | Element. |
 
 <a name="TreeAdapter.getNamespaceURI"></a>
+
 ### TreeAdapter.getNamespaceURI(element) ⇒ <code>String</code>
 Returns the given element's namespace.
 
@@ -754,6 +805,7 @@ Returns the given element's namespace.
 | element | <code>ASTNode.&lt;Element&gt;</code> | Element. |
 
 <a name="TreeAdapter.getTextNodeContent"></a>
+
 ### TreeAdapter.getTextNodeContent(textNode) ⇒ <code>String</code>
 Returns the given text node's content.
 
@@ -766,6 +818,7 @@ Returns the given text node's content.
 | textNode | <code>ASTNode.&lt;Text&gt;</code> | Text node. |
 
 <a name="TreeAdapter.getCommentNodeContent"></a>
+
 ### TreeAdapter.getCommentNodeContent(commentNode) ⇒ <code>String</code>
 Returns the given comment node's content.
 
@@ -778,6 +831,7 @@ Returns the given comment node's content.
 | commentNode | <code>ASTNode.&lt;Comment&gt;</code> | Comment node. |
 
 <a name="TreeAdapter.getDocumentTypeNodeName"></a>
+
 ### TreeAdapter.getDocumentTypeNodeName(doctypeNode) ⇒ <code>String</code>
 Returns the given document type node's name.
 
@@ -790,6 +844,7 @@ Returns the given document type node's name.
 | doctypeNode | <code>ASTNode.&lt;DocumentType&gt;</code> | Document type node. |
 
 <a name="TreeAdapter.getDocumentTypeNodePublicId"></a>
+
 ### TreeAdapter.getDocumentTypeNodePublicId(doctypeNode) ⇒ <code>String</code>
 Returns the given document type node's public identifier.
 
@@ -802,6 +857,7 @@ Returns the given document type node's public identifier.
 | doctypeNode | <code>ASTNode.&lt;DocumentType&gt;</code> | Document type node. |
 
 <a name="TreeAdapter.getDocumentTypeNodeSystemId"></a>
+
 ### TreeAdapter.getDocumentTypeNodeSystemId(doctypeNode) ⇒ <code>String</code>
 Returns the given document type node's system identifier.
 
@@ -814,6 +870,7 @@ Returns the given document type node's system identifier.
 | doctypeNode | <code>ASTNode.&lt;DocumentType&gt;</code> | Document type node. |
 
 <a name="TreeAdapter.isTextNode"></a>
+
 ### TreeAdapter.isTextNode(node) ⇒ <code>Boolean</code>
 Determines if the given node is a text node.
 
@@ -825,6 +882,7 @@ Determines if the given node is a text node.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.isCommentNode"></a>
+
 ### TreeAdapter.isCommentNode(node) ⇒ <code>Boolean</code>
 Determines if the given node is a comment node.
 
@@ -836,6 +894,7 @@ Determines if the given node is a comment node.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.isDocumentTypeNode"></a>
+
 ### TreeAdapter.isDocumentTypeNode(node) ⇒ <code>Boolean</code>
 Determines if the given node is a document type node.
 
@@ -847,6 +906,7 @@ Determines if the given node is a document type node.
 | node | <code>ASTNode</code> | Node. |
 
 <a name="TreeAdapter.isElementNode"></a>
+
 ### TreeAdapter.isElementNode(node) ⇒ <code>Boolean</code>
 Determines if the given node is an element.
 
@@ -913,6 +973,19 @@ Just try it in the latest version of your browser before submitting an issue.
 
 # Version history
 
+## 2.2.0
+* SAXParser (by [@RReverser](https://github.com/RReverser))
+ * Fixed: Handling of `\n` in `<pre>`, `<textarea>` and `<listing>`.
+ * Fixed: Tag names and attribute names adjustment in foreign content (GH [#99](https://github.com/inikulin/parse5/issues/99)).
+ * Fixed: Handling of `<image>`.
+
+* Latest spec changes
+ * Updated: `<isindex>` now don't have special handling (GH [#122](https://github.com/inikulin/parse5/issues/122)).
+ * Updated: Adoption agency algorithm now preserves lexical order of text nodes (GH [#129](https://github.com/inikulin/parse5/issues/129)).
+ * Updated: `<menuitem>` now behaves like `<option>`.
+
+* Fixed: Element nesting corrections now take namespaces into consideration.
+
 ## 2.1.5
  * Fixed: ParserStream accidentally hangs up on scripts (GH [#101](https://github.com/inikulin/parse5/issues/101)).
 
@@ -930,7 +1003,7 @@ Just try it in the latest version of your browser before submitting an issue.
  (by [@yyx990803](https://github.com/yyx990803)).
 
 ## 2.1.0
- * Add: location info for attributes (GH [#43](https://github.com/inikulin/parse5/issues/43)) (by [@sakagg](https://github.com/sakagg)
+ * Added: location info for attributes (GH [#43](https://github.com/inikulin/parse5/issues/43)) (by [@sakagg](https://github.com/sakagg)
   and [@yyx990803](https://github.com/yyx990803)).
  * Fixed: `parseFragment` with `locationInfo` regression when parsing `<template>`(GH [#90](https://github.com/inikulin/parse5/issues/90))
   (by [@yyx990803](https://github.com/yyx990803)).
@@ -942,89 +1015,89 @@ Just try it in the latest version of your browser before submitting an issue.
  * Fixed: `parseFragment` arguments processing (GH [#82](https://github.com/inikulin/parse5/issues/82)).
 
 ## 2.0.0
- * Add: [ParserStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+ParserStream) with the scripting support. (GH [#26](https://github.com/inikulin/parse5/issues/26)).
- * Add: [SerializerStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SerializerStream). (GH [#26](https://github.com/inikulin/parse5/issues/26)).
- * Add: Line/column location info. (GH [#67](https://github.com/inikulin/parse5/issues/67)).
+ * Added: [ParserStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+ParserStream) with the scripting support. (GH [#26](https://github.com/inikulin/parse5/issues/26)).
+ * Added: [SerializerStream](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SerializerStream). (GH [#26](https://github.com/inikulin/parse5/issues/26)).
+ * Added: Line/column location info. (GH [#67](https://github.com/inikulin/parse5/issues/67)).
  * Update (**breaking**): Location info properties `start` and `end` were renamed to `startOffset` and `endOffset` respectively.
  * Update (**breaking**): `SimpleApiParser` was renamed to [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser).
  * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) is the [transform stream](https://nodejs.org/api/stream.html#stream_class_stream_transform)
    now. (GH [#26](https://github.com/inikulin/parse5/issues/26)).
  * Update (**breaking**): [SAXParser](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser) handler subscription is done via events now.
- * Add: [SAXParser.stop()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser+stop). (GH [#47](https://github.com/inikulin/parse5/issues/47)).
+ * Added: [SAXParser.stop()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+SAXParser+stop). (GH [#47](https://github.com/inikulin/parse5/issues/47)).
  * Add (**breaking**): [parse5.parse()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parse) and [parse5.parseFragment()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+parseFragment)
    methods as replacement for the `Parser` class.
  * Add (**breaking**): [parse5.serialize()](https://github.com/inikulin/parse5/wiki/Documentation#parse5+serialized) method as replacement for the `Serializer` class.
- * Update: parsing algorithm was updated with the latest [HTML spec](https://html.spec.whatwg.org/) changes.
- * Remove (**breaking**): `decodeHtmlEntities` and `encodeHtmlEntities` options. (GH [#75](https://github.com/inikulin/parse5/issues/75)).
+ * Updated: parsing algorithm was updated with the latest [HTML spec](https://html.spec.whatwg.org/) changes.
+ * Removed (**breaking**): `decodeHtmlEntities` and `encodeHtmlEntities` options. (GH [#75](https://github.com/inikulin/parse5/issues/75)).
  * Add (**breaking**): [TreeAdapter.setTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.setTemplateContent) and [TreeAdapter.getTemplateContent()](https://github.com/inikulin/parse5/wiki/Documentation#TreeAdapter.getTemplateContent) methods. (GH [#78](https://github.com/inikulin/parse5/issues/78)).
  * Update (**breaking**): `default` tree adapter now stores `<template>` content in `template.content` property instead of `template.childNodes[0]`.
 
 ## 1.5.1
- * Fix: Qualified tag name emission in Serializer (GH [#79](https://github.com/inikulin/parse5/issues/79)).
+ * Fixed: Qualified tag name emission in Serializer (GH [#79](https://github.com/inikulin/parse5/issues/79)).
 
 ## 1.5.0
- * Add: Location info for the element start and end tags (by [@sakagg](https://github.com/sakagg)).
+ * Added: Location info for the element start and end tags (by [@sakagg](https://github.com/sakagg)).
 
 ## 1.4.2
- * Fix: htmlparser2 tree adapter `DocumentType.data` property rendering (GH [#45](https://github.com/inikulin/parse5/issues/45)).
+ * Fixed: htmlparser2 tree adapter `DocumentType.data` property rendering (GH [#45](https://github.com/inikulin/parse5/issues/45)).
 
 ## 1.4.1
- * Fix: Location info handling for the implicitly generated `<html>` and `<body>` elements (GH [#44](https://github.com/inikulin/parse5/issues/44)).
+ * Fixed: Location info handling for the implicitly generated `<html>` and `<body>` elements (GH [#44](https://github.com/inikulin/parse5/issues/44)).
 
 ## 1.4.0
- * Add: Parser [decodeHtmlEntities](https://github.com/inikulin/parse5#optionsdecodehtmlentities) option.
- * Add: SimpleApiParser [decodeHtmlEntities](https://github.com/inikulin/parse5#optionsdecodehtmlentities-1) option.
- * Add: Parser [locationInfo](https://github.com/inikulin/parse5#optionslocationinfo) option.
- * Add: SimpleApiParser [locationInfo](https://github.com/inikulin/parse5#optionslocationinfo-1) option.
+ * Added: Parser [decodeHtmlEntities](https://github.com/inikulin/parse5#optionsdecodehtmlentities) option.
+ * Added: SimpleApiParser [decodeHtmlEntities](https://github.com/inikulin/parse5#optionsdecodehtmlentities-1) option.
+ * Added: Parser [locationInfo](https://github.com/inikulin/parse5#optionslocationinfo) option.
+ * Added: SimpleApiParser [locationInfo](https://github.com/inikulin/parse5#optionslocationinfo-1) option.
 
 ## 1.3.2
- * Fix: `<form>` processing in `<template>` (GH [#40](https://github.com/inikulin/parse5/issues/40)).
+ * Fixed: `<form>` processing in `<template>` (GH [#40](https://github.com/inikulin/parse5/issues/40)).
 
 ## 1.3.1
- * Fix: text node in `<template>` serialization problem with custom tree adapter (GH [#38](https://github.com/inikulin/parse5/issues/38)).
+ * Fixed: text node in `<template>` serialization problem with custom tree adapter (GH [#38](https://github.com/inikulin/parse5/issues/38)).
 
 ## 1.3.0
- * Add: Serializer `encodeHtmlEntities` option.
+ * Added: Serializer `encodeHtmlEntities` option.
 
 ## 1.2.0
- * Add: `<template>` support
+ * Added: `<template>` support
  * `parseFragment` now uses `<template>` as default `contextElement`. This leads to the more "forgiving" parsing manner.
  * `TreeSerializer` was renamed to `Serializer`. However, serializer is accessible as `parse5.TreeSerializer` for backward compatibility .
 
 ## 1.1.6
- * Fix: apply latest changes to the `htmlparser2` tree format (DOM Level1 node emulation).
+ * Fixed: apply latest changes to the `htmlparser2` tree format (DOM Level1 node emulation).
 
 ## 1.1.5
- * Add: [jsdom](https://github.com/tmpvar/jsdom)-specific parser with scripting support. Undocumented for `jsdom` internal use only.
+ * Added: [jsdom](https://github.com/tmpvar/jsdom)-specific parser with scripting support. Undocumented for `jsdom` internal use only.
 
 ## 1.1.4
- * Add: logo
- * Fix: use fake `document` element for fragment parsing (required by [jsdom](https://github.com/tmpvar/jsdom)).
+ * Added: logo
+ * Fixed: use fake `document` element for fragment parsing (required by [jsdom](https://github.com/tmpvar/jsdom)).
 
 ## 1.1.3
  * Development files (e.g. `.travis.yml`, `.editorconfig`) are removed from NPM package.
 
 ## 1.1.2
- * Fix: crash on Linux due to upper-case leading character in module name used in `require()`.
+ * Fixed: crash on Linux due to upper-case leading character in module name used in `require()`.
 
 ## 1.1.1
- * Add: [SimpleApiParser](https://github.com/inikulin/parse5/#class-simpleapiparser).
- * Fix: new line serialization in `<pre>`.
- * Fix: `SYSTEM`-only `DOCTYPE` serialization.
- * Fix: quotes serialization in `DOCTYPE` IDs.
+ * Added: [SimpleApiParser](https://github.com/inikulin/parse5/#class-simpleapiparser).
+ * Fixed: new line serialization in `<pre>`.
+ * Fixed: `SYSTEM`-only `DOCTYPE` serialization.
+ * Fixed: quotes serialization in `DOCTYPE` IDs.
 
 ## 1.0.0
  * First stable release, switch to semantic versioning.
 
 ## 0.8.3
- * Fix: siblings calculation bug in `appendChild` in `htmlparser2` tree adapter.
+ * Fixed: siblings calculation bug in `appendChild` in `htmlparser2` tree adapter.
 
 ## 0.8.1
- * Add: [TreeSerializer](https://github.com/inikulin/parse5/#class-serializer).
- * Add: [htmlparser2 tree adapter](https://github.com/inikulin/parse5/#-treeadaptershtmlparser2).
+ * Added: [TreeSerializer](https://github.com/inikulin/parse5/#class-serializer).
+ * Added: [htmlparser2 tree adapter](https://github.com/inikulin/parse5/#-treeadaptershtmlparser2).
 
 ## 0.6.1
- * Fix: incorrect `<menuitem>` handling in `<body>`.
+ * Fixed: incorrect `<menuitem>` handling in `<body>`.
 
 ## 0.6.0
  * Initial release.
