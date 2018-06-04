@@ -1,1 +1,0 @@
-Documentation has been moved to: http://inikulin.github.io/parse5/
